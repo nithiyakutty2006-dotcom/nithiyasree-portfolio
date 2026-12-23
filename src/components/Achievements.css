@@ -1,0 +1,116 @@
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+.achievement-card {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+}
+
+.achievement-featured {
+  border-color: rgba(139, 92, 246, 0.4);
+  background:
+    linear-gradient(145deg, rgba(59, 130, 246, 0.08), transparent 55%),
+    var(--bg-card);
+}
+
+.achievement-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.achievement-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 3.25rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 14px;
+  color: var(--accent-purple);
+  background: rgba(139, 92, 246, 0.13);
+}
+
+.achievement-category {
+  margin: 0 0 0.25rem;
+  color: var(--accent-blue);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.achievement-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.achievement-description,
+.achievement-conference-name {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.achievement-conference-name {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.achievement-paper-title {
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--accent-purple);
+  border-radius: 0 8px 8px 0;
+  background: rgba(139, 92, 246, 0.1);
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.achievement-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.achievement-meta span,
+.achievement-recognition {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.achievement-meta svg,
+.achievement-recognition svg {
+  flex: 0 0 auto;
+  margin-top: 0.15rem;
+  color: var(--accent-blue);
+}
+
+.achievement-recognition {
+  margin-top: 1rem;
+  color: #c4b5fd;
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .achievement-card {
+    padding: 1.4rem;
+  }
+
+  .achievement-header h3 {
+    font-size: 1.1rem;
+  }
+}
