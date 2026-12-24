@@ -8,6 +8,7 @@ import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Certifications from './components/Certifications';
 import Achievements from './components/Achievements';
+import Newsletter from './components/Newsletter';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import './App.css';
@@ -47,6 +48,7 @@ function App() {
         <Experience />
         <Certifications />
         <Achievements />
+        <Newsletter />
         <Contact />
       </main>
       <Footer />

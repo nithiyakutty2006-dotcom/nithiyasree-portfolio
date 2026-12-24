@@ -24,6 +24,7 @@ const Navbar = () => {
     { name: 'Freelance', href: '#freelance' },
     { name: 'Certifications', href: '#certifications' },
     { name: 'Achievements', href: '#achievements' },
+    { name: 'Subscribe', href: '#newsletter' },
     { name: 'Contact', href: '#contact' },
   ];
 
