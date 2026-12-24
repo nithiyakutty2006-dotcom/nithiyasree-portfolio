@@ -112,7 +112,7 @@ const Newsletter = () => {
 
           {!isNewsletterConfigured && (
             <p className="newsletter-not-configured" role="status">
-              Newsletter sign-up is unavailable because its service endpoint is not configured.
+              Newsletter sign-up is unavailable because its Apps Script endpoint is missing or invalid.
             </p>
           )}
 

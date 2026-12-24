@@ -3,7 +3,18 @@ const requestTimeouts = {
   subscribe: 60000,
 };
 
-export const isNewsletterConfigured = Boolean(appsScriptUrl);
+const isValidAppsScriptUrl = (value) => {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' &&
+      url.hostname === 'script.google.com' &&
+      /^\/macros\/s\/[^/]+\/exec\/?$/.test(url.pathname);
+  } catch {
+    return false;
+  }
+};
+
+export const isNewsletterConfigured = isValidAppsScriptUrl(appsScriptUrl);
 
 const isAppsScriptOrigin = (origin) => {
   if (origin === 'null') {
@@ -45,8 +56,8 @@ const isFrameOrDescendant = (source, frame) => {
 };
 
 export const callNewsletterApi = (payload) => {
-  if (!appsScriptUrl) {
-    return Promise.reject(new Error('Newsletter services are not configured yet.'));
+  if (!isNewsletterConfigured) {
+    return Promise.reject(new Error('Newsletter services are not configured with a valid Apps Script URL.'));
   }
 
   if (!window.crypto?.randomUUID) {
